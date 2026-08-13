@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* ────────────────────────────────────────────────────────────────────────
+   REAPER — design system
+   Void black · bone-white ink · one bleeding red. Terminal / hacker flavor.
+   Tailwind 4: tokens live in @theme (no tailwind.config.ts).
+   ──────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* ground — deepest void to charcoal panels */
+  --color-void: #060606;
+  --color-paper: #0a0a0b;
+  --color-paper-2: #101012;
+  --color-paper-3: #16161a;
+  --color-ash: #22222a;
+  --color-line: #1c1c22;
+
+  /* ink — the marks */
+  --color-ink: #e9e6df;
+  --color-ink-soft: #9b9aa2;
+  --color-ink-faint: #5f5e68;
+  --color-ink-ghost: #33333c;
+
+  /* the one red */
+  --color-blood: #e0322d;
+  --color-blood-soft: #ff5a4d;
+  --color-blood-deep: #8f1b18;
+
+  --font-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
+  --font-sans: var(--font-mono);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-display: swap;
+  src: local('JetBrains Mono'), local('Consolas'), local('monospace');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-void);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-blood);
+  color: var(--color-void);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* thin, terminal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-ghost);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blood-deep);
+}
+
+/* ── textures ─────────────────────────────────────────────────────────── */
+
+/* faint scanlines over the whole viewport */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.5) 3px,
+    transparent 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* fine noise grain */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── utilities ────────────────────────────────────────────────────────── */
+
+.text-glow {
+  text-shadow: 0 0 12px rgba(224, 50, 45, 0.55);
+}
+
+.red-glow {
+  box-shadow: 0 0 0 1px rgba(224, 50, 45, 0.4), 0 0 24px -6px rgba(224, 50, 45, 0.5);
+}
+
+/* terminal caret blink */
+.caret::after {
+  content: '_';
+  color: var(--color-blood);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* glitch on hover for the wordmark */
+.glitch {
+  position: relative;
+}
+.glitch:hover::before,
+.glitch:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+}
+.glitch:hover::before {
+  color: var(--color-blood);
+  transform: translate(-1.5px, 0);
+  opacity: 0.8;
+}
+.glitch:hover::after {
+  color: var(--color-blood-soft);
+  transform: translate(1.5px, 0);
+  opacity: 0.7;
+}
+
+.fade-in {
+  animation: fade-in 0.5s var(--ease-out) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* hashtags / mentions inside rendered post bodies */
+.entity {
+  color: var(--color-blood-soft);
+  transition: color 0.15s;
+}
+.entity:hover {
+  color: var(--color-blood);
+  text-decoration: underline;
+}
